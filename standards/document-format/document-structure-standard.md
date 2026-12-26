@@ -39,3 +39,14 @@
 | `Verification` | 확인 방법과 성공 기준 | 검증 대상 작업 뒤에 둔다. 다음 작업의 필수 조건이면 그 작업 앞에 둔다. |
 | `References` | 문서 전체의 참고 자료 | `Outline` 바로 앞에 둔다. `Outline`이 없으면 마지막에 둔다. 특정 설명의 근거는 해당 설명 옆에 둘 수 있다. |
 | `Outline` | 문서 또는 관리 대상의 변경 이력 | 사용할 경우 반드시 마지막에 둔다. 목차, 개요, 실행 로그에는 사용하지 않는다. |
+
+### References 작성 형식
+
+- `References`에 나열하는 외부 웹 문서에만 적용한다.
+- 문서 제목은 링크를 걸지 않고 일반 텍스트로 적는다.
+- URL은 제목 아래에 `<https://...>` 형식의 하위 항목으로 적는다.
+
+```markdown
+- Azure Databricks — Python script task
+  - <https://learn.microsoft.com/en-us/azure/databricks/jobs/python-script>
+```
