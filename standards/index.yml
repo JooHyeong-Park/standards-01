@@ -1,0 +1,9 @@
+databricks:
+  package-structure:
+    description: Databricks 공통 코드, 외부 연동 및 Job의 패키지 배치와 의존성 규칙
+document-format:
+  document-structure-standard:
+    description: Markdown 문서의 제목 깊이, 목록·표 사용, 공통 섹션의 의미와 배치 규칙
+infrastructure:
+  shell-script-style:
+    description: 인프라 운영용 Bash·PowerShell 스크립트의 변수 명명·배치, 명령 줄바꿈 및 의존성 규칙
