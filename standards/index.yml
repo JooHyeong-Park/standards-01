@@ -6,6 +6,8 @@ databricks:
 document-format:
   document-structure-standard:
     description: Markdown 문서의 제목 깊이, 목록·표 사용, 공통 섹션의 의미와 배치 규칙
+  project-documentation-workflow:
+    description: 프로젝트 문서의 배치, 파일명, 문서 목록 관리 및 갱신 절차
 infrastructure:
   shell-script-style:
     description: 인프라 운영용 Bash·PowerShell 스크립트의 변수 명명·배치, 명령 줄바꿈 및 의존성 규칙
