@@ -10,24 +10,24 @@
 - Python 소스, Job 실행 스크립트, 테스트는 모두 `src/` 아래에 둔다.
 - 테스트는 배포 Wheel에 포함하지 않는다.
 - 다른 Databricks 프로젝트가 재사용할 코드는 `databricks_base`에 둔다.
-- `databricks_base`는 별도 Wheel로 배포할 수 있도록 업무 패키지, Apache Spark, 외부 시스템 연동 라이브러리에 의존하지 않는다.
-- 업무 패키지는 `databricks_base`를 참조할 수 있다.
+- `databricks_base`는 업무 패키지에 의존하지 않는다. 업무 패키지는 `databricks_base`를 참조할 수 있다.
 
 ## 코드 배치 기준
 
 ### `databricks_base`
 
-| Path | Responsibility |
-| --- | --- |
-| `config/` | YAML 파일을 읽고 병합한 뒤 검증 모델에 전달 |
-| `contracts/` | 여러 Databricks 프로젝트에서 사용하는 설정 모델과 검증 규칙(트리거, 실행 주기, 체크포인트 등) |
+| Path | Responsibility | Description |
+| --- | --- | --- |
+| `config/` | YAML 파일을 읽고 병합한 뒤 검증 모델에 전달 | |
+| `contracts/` | 여러 Databricks 프로젝트에서 사용하는 설정 모델과 검증 규칙(트리거, 실행 주기, 체크포인트 등) | |
+| `infrastructure/` | 여러 Databricks 프로젝트가 재사용하는 외부 시스템 연결, 인증 및 데이터 송수신 | |
 
 ### 업무 패키지
 
 | Path | Responsibility | Description |
 | --- | --- | --- |
 | `contracts/` | 여러 Job이 공유하는 메시지 형식과 메타데이터 정의 | |
-| `infrastructure/` | 외부 시스템별 연결, 인증, 데이터 송수신과 프로토콜 매핑 | |
+| `infrastructure/` | 외부 시스템 연결, 인증 및 데이터 송수신 | `databricks_base` 에 구현되어 있지 않거나 프로젝트 고유의 외부 연동 방식이 있을 때만 추가 |
 | `jobs/<소스 식별자>/` | Job별 실행 스크립트, 처리 흐름, 설정 모델과 검증 규칙 | |
 | `service/` | 여러 Job이 공유하는 처리 흐름 | 선택 사항. 같은 처리 순서와 정책을 공유할 때만 추가 |
 
@@ -47,11 +47,11 @@ databricks-stream/
 ├── src/
 │   ├── databricks_base/
 │   │   ├── config/
-│   │   └── contracts/
+│   │   ├── contracts/
+│   │   └── infrastructure/
+│   │       └── event_hub/
 │   └── databricks_stream/
 │       ├── contracts/
-│       ├── infrastructure/
-│       │   └── event_hub/
 │       └── jobs/
 │           ├── eh_ingest_sample_01/
 │           └── eh_publish_sample_01/
