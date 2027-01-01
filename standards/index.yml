@@ -1,3 +1,6 @@
+configuration:
+  yaml-based-databricks-python-script-task:
+    description: Databricks Python Script Task의 YAML 기반 설정 파일 배치, 파라미터 전달, 병합 및 검증 기준
 databricks:
   package-structure:
     description: Databricks 공통 코드, 외부 연동 및 Job의 패키지 배치와 의존성 규칙
