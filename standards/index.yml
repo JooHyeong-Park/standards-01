@@ -17,3 +17,7 @@ infrastructure:
 python:
   coding-conventions:
     description: Python 코드 작성 규칙과 Ruff 로컬 검사 기준
+  constants:
+    description: Python 상수의 선정, 배치, 명명, 불변성 및 참조 기준
+  package-imports:
+    description: Python 패키지의 내부 참조, 외부 재노출 및 의존성 로딩 기준

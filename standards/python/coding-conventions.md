@@ -26,9 +26,11 @@ connect("db.example.com", timeout_seconds=30)
 ```
 
 - 모듈을 import할 때 외부 시스템에 연결하거나 파일을 쓰거나 Job을 실행하지 않는다.
+- 패키지 내부 참조와 외부 재노출은 [패키지 참조 규약](package-imports.md)을 따른다.
 
 ## 값과 예외
 
+- 상수의 선정, 배치와 참조는 [상수 관리 규약](constants.md)을 따른다.
 - `0`, `False`, 빈 값과 `None`을 구분해야 할 때는 `is None` 또는 `is not None`을 쓴다.
 - `try` 블록은 처리하려는 예외가 발생할 수 있는 코드로 좁힌다.
 - 다른 예외로 바꿔 던질 때는 `raise ... from error`로 원래 예외를 남긴다.
@@ -36,9 +38,25 @@ connect("db.example.com", timeout_seconds=30)
 ## 주석과 docstring
 
 - 주석에는 코드만 보고 알기 어려운 이유나 제약을 적는다.
+- 보충 설명은 `# =>`, 여러 조건에 따른 동작은 `# -`로 시작하는 목록을 권장한다.
+- 구현 모듈의 역할은 파일 첫머리에 docstring으로 설명한다. 패키지 초기화 파일은 [패키지 참조 규약](package-imports.md)을 따른다.
+- 모듈·클래스·함수의 docstring은 설명이 한 줄이어도 여는 `"""`와 닫는 `"""`를 각각 별도 줄에 둔다.
 - docstring에는 타입 힌트에 명시한 매개변수와 반환값의 타입을 다시 적지 않는다.
 - 타입 힌트만으로 알 수 없는 입력값의 허용 범위, 반환값의 의미, 함수가 변경하는 대상, 예외가 발생하는 조건을 필요한 경우 설명한다.
-  - Example : `timeout_seconds`에 `0`을 줄 수 있는지, 연결에 실패하면 어떤 예외가 발생하는지.
+
+```python
+def select_recipients(enabled: bool | None) -> list[str]:
+    """
+    알림 수신 설정에 따라 사용자 ID 조회
+
+    Args:
+        enabled:
+            - True: 알림을 켠 사용자만 조회
+            - False: 알림을 끈 사용자만 조회
+            - None: 모든 사용자 조회
+    """
+    ...
+```
 
 ## Verification
 
